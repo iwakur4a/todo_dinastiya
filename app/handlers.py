@@ -1,14 +1,11 @@
-import asyncio
-import random
-from aiogram import Router, F, Bot
+from aiogram import Router, F
 from aiogram.filters import Command
 from aiogram.types import Message, CallbackQuery
 from aiogram.fsm.context import FSMContext
 
-import app.keyboard as kb
 import database.requests as db
 import app.state as st
-from services.scheduler import setup_scheduler, edit_interval
+from services.scheduler import edit_interval
 from config import day, created_at, WATER_GOAL_ML, file_path
 
 router = Router()

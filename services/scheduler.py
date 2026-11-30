@@ -13,7 +13,12 @@ async def send_reminder(bot: Bot):
 
 def setup_scheduler(bot):
     scheduler = AsyncIOScheduler()
-    scheduler.add_job(send_reminder, trigger="interval", minutes=999, args=[bot], id="water", next_run_time=None)
+    scheduler.add_job(send_reminder,
+                      trigger="interval",
+                      minutes=999,
+                      args=[bot],
+                      id="water",
+                      next_run_time=None)
     return scheduler
 
 

@@ -40,7 +40,8 @@ async def add_water(user_id, amount_ml, photo_file_id, day, created_at):
 
 async def get_today_total(user_id, day):
     async with async_session() as session:
-        today = select(func.coalesce(func.sum(WaterBase.amount_ml), 0)).where(WaterBase.day == day, WaterBase.user_id == user_id)
+        today = select(func.coalesce(func.sum(WaterBase.amount_ml), 0)).where(
+            WaterBase.day == day, WaterBase.user_id == user_id)
         total = await session.scalar(today)
 
     return total

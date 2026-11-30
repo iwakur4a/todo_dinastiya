@@ -4,15 +4,11 @@ import os
 from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
 
-from datetime import datetime, date
-
-
-load_dotenv()
-
 from app.handlers import router
 from database.models import async_main
 from services.scheduler import setup_scheduler
 
+load_dotenv()
 
 TOKEN = os.getenv("TOKEN")
 
