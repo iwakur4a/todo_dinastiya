@@ -2,11 +2,11 @@ from aiogram import Router, F
 from aiogram.filters import Command
 from aiogram.types import Message, CallbackQuery
 from aiogram.fsm.context import FSMContext
-
+from datetime import datetime, date
 import database.requests as db
 import app.state as st
 from services.scheduler import edit_interval
-from config import day, created_at, WATER_GOAL_ML, file_path
+from config import WATER_GOAL_ML, file_path
 
 router = Router()
 
@@ -61,6 +61,10 @@ async def get_photo(message: Message, state: FSMContext):
     photo_id = data.get("photo")
     photo = message.photo[-1]
     succes = await db.check_photo(photo_id)
+
+    day = date.today()
+    created_at = datetime.now()
+
     if succes:
         await message.bot.download(photo, destination=file_path)
         await db.add_water(123, amount, photo_id, day, created_at)
