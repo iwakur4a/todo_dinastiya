@@ -19,7 +19,7 @@ async def main():
     bot = Bot(token=TOKEN)
     dp = Dispatcher()
     dp.include_router(router)
-    scheduler = setup_scheduler(bot)
+    scheduler = await setup_scheduler(bot)
     scheduler.start()
 
     await dp.start_polling(bot, scheduler=scheduler)

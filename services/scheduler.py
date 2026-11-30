@@ -11,20 +11,28 @@ async def send_reminder(bot: Bot):
         await bot.send_message(user_id, "пора пить воду", reply_markup=build_reply_button())
 
 
-def setup_scheduler(bot):
+async def get_interval_from_db():
+    intervals = await get_interval()
+    interval = 0
+    for i in intervals:
+        if i > 0:
+            interval = i
+    return interval
+
+
+async def setup_scheduler(bot):
+    interval = await get_interval_from_db()
     scheduler = AsyncIOScheduler()
     scheduler.add_job(send_reminder,
                       trigger="interval",
-                      minutes=999,
+                      minutes=interval,
                       args=[bot],
-                      id="water",
-                      next_run_time=None)
+                      id="water")
     return scheduler
 
 
 async def edit_interval(scheduler, interval):
     intervals = await get_interval()
-    interval = 0
     for i in intervals:
         if i > 0:
             interval = i
