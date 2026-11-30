@@ -1,0 +1,9 @@
+services:
+  todo_bot:
+    build: .
+    container_name: todo_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./db.sqlite3:/app/db.sqlite3
