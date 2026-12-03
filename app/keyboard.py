@@ -2,7 +2,7 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 
 def build_reply_button():
-    button = [[InlineKeyboardButton(text="скока выпила", callback_data="amount")]]
+    button = [[InlineKeyboardButton(text="я выпила", callback_data="amount")]]
 
     keyboard = InlineKeyboardMarkup(inline_keyboard=button)
     return keyboard
