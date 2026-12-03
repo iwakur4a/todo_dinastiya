@@ -67,5 +67,5 @@ async def remove_nudge(scheduler: AsyncIOScheduler):
     interval = await get_interval_from_db()
     task = scheduler.get_job("nudge")
     if task:
-        scheduler.remove_job("nudge")
+        scheduler.pause_job("nudge")
         scheduler.reschedule_job("water", trigger="interval", minutes=interval)
